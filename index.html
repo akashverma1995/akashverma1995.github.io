@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Verma — AI / Software Engineer</title>
+<meta name="description" content="Akash Verma — AI and software engineer working on on-device machine learning, inference runtimes, and developer tooling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EBE6;
+    --panel:#F4F5F2;
+    --ink:#12262C;
+    --ink-soft:#4A5C61;
+    --rule:#C6CBC4;
+    --signal:#2D5BFF;
+    --amber:#E8B33A;
+
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+
+    --gutter:clamp(1.25rem,5vw,4rem);
+    --maxw:1080px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:400 1.0625rem/1.65 var(--sans);
+    font-feature-settings:"kern" 1;
+  }
+  img{max-width:100%;display:block}
+
+  a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(45,91,255,.35)}
+  a:hover{border-bottom-color:var(--signal)}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+
+  /* ---------- header ---------- */
+  .masthead{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .masthead .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1.5rem;min-height:60px;
+  }
+  .wordmark{
+    font:700 1.0625rem/1 var(--cond);
+    letter-spacing:.06em;
+    border-bottom:0;color:var(--ink);
+  }
+  .wordmark:hover{color:var(--signal)}
+  .masthead nav{display:flex;gap:clamp(.85rem,3vw,1.75rem)}
+  .masthead nav a{
+    font:500 .9375rem/1 var(--sans);
+    color:var(--ink-soft);border-bottom:0;padding-block:.35rem;
+  }
+  .masthead nav a:hover{color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(3.5rem,11vh,7rem) clamp(2.5rem,7vh,4.5rem)}
+  h1{
+    margin:0;
+    font:600 clamp(2.75rem,8.5vw,5.25rem)/0.96 var(--cond);
+    letter-spacing:-.015em;
+    max-width:20ch;
+  }
+  .tagline{
+    margin:1.1rem 0 0;max-width:46ch;
+    font-size:1.1875rem;color:var(--ink-soft);
+  }
+
+  /* the one motion moment: a signal trace that draws itself once */
+  .trace{margin:2.25rem 0 2.5rem;height:26px;width:100%}
+  .trace line,.trace path{vector-effect:non-scaling-stroke}
+  .trace .baseline{stroke:var(--rule);stroke-width:1}
+  .trace .tick{stroke:var(--rule);stroke-width:1}
+  .trace .pulse{
+    fill:none;stroke:var(--signal);stroke-width:1.75;
+    stroke-dasharray:1200;stroke-dashoffset:1200;
+    animation:draw 1.6s cubic-bezier(.55,.1,.3,1) .25s forwards;
+  }
+  .trace .mark{fill:var(--amber);opacity:0;animation:blip .01s linear 1.5s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes blip{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .trace .pulse{animation:none;stroke-dashoffset:0}
+    .trace .mark{animation:none;opacity:1}
+  }
+
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+  .btn{
+    display:inline-block;border-bottom:0;
+    font:500 .9375rem/1 var(--sans);
+    padding:.8rem 1.4rem;
+    border:1px solid var(--ink);
+  }
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:var(--signal);border-color:var(--signal)}
+  .btn-ghost{color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal)}
+
+  /* ---------- sections ---------- */
+  section{border-top:1px solid var(--rule);padding-block:clamp(2.75rem,7vh,4.25rem)}
+  .s-head{margin-bottom:2rem}
+  h2{
+    margin:0;
+    font:600 clamp(1.5rem,3.4vw,1.875rem)/1.15 var(--cond);
+    letter-spacing:-.005em;
+  }
+  .s-note{margin:.4rem 0 0;color:var(--ink-soft);font-size:.9375rem;max-width:60ch}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-top:3px solid var(--signal);
+    padding:1.35rem 1.25rem 1.15rem;
+    display:flex;flex-direction:column;
+  }
+  .card .kind{
+    font:400 .75rem/1 var(--mono);
+    color:var(--ink-soft);letter-spacing:.02em;
+  }
+  .card h3{
+    margin:.7rem 0 .5rem;
+    font:600 1.1875rem/1.25 var(--sans);
+  }
+  .card p{margin:0;font-size:.9375rem;color:var(--ink-soft)}
+  .stack{
+    display:flex;flex-wrap:wrap;gap:.4rem;
+    margin:1.1rem 0 1.15rem;
+  }
+  .stack span{
+    font:400 .75rem/1 var(--mono);
+    color:var(--ink);
+    border:1px solid var(--rule);
+    background:var(--paper);
+    padding:.3rem .5rem;
+  }
+  .card-links{margin-top:auto;display:flex;gap:1rem;font-size:.9375rem}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;gap:1.75rem 2.5rem;grid-template-columns:repeat(3,1fr)}
+  .skills h3{
+    margin:0 0 .6rem;padding-bottom:.5rem;
+    border-bottom:1px solid var(--rule);
+    font:600 .9375rem/1.2 var(--sans);
+  }
+  .skills ul{margin:0;padding:0;list-style:none}
+  .skills li{
+    font:400 .875rem/1.9 var(--mono);
+    color:var(--ink-soft);
+  }
+
+  /* ---------- experience ---------- */
+  .entries{display:grid;gap:0}
+  .entry{
+    display:grid;
+    grid-template-columns:minmax(7.5rem,10rem) 1fr;
+    gap:.35rem 2rem;
+    padding-block:1.15rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry:first-child{border-top:1px solid var(--rule)}
+  .entry .when{font:400 .8125rem/1.7 var(--mono);color:var(--ink-soft)}
+  .entry h3{margin:0;font:600 1.0625rem/1.4 var(--sans)}
+  .entry .org{color:var(--ink-soft)}
+  .entry p{margin:.3rem 0 0;font-size:.9375rem;color:var(--ink-soft);max-width:62ch}
+  .subhead{
+    margin:2.75rem 0 1.25rem;
+    font:600 1.0625rem/1.2 var(--cond);letter-spacing:.02em;
+  }
+
+  /* ---------- github activity ---------- */
+  #feed{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  #feed li{
+    display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;
+    align-items:baseline;
+    padding-block:.8rem;border-bottom:1px solid var(--rule);
+    font-size:.9375rem;
+  }
+  #feed .what{color:var(--ink-soft)}
+  #feed .repo{color:var(--ink);font-weight:500}
+  #feed .ago{font:400 .8125rem/1 var(--mono);color:var(--ink-soft);white-space:nowrap}
+  .feed-state{
+    margin:0;padding:1.5rem 0 0;
+    font-size:.9375rem;color:var(--ink-soft);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding-block:2rem 3rem;
+    display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between;
+    font-size:.9375rem;color:var(--ink-soft);
+  }
+
+  @media (max-width:860px){
+    .projects{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .projects,.skills{grid-template-columns:1fr}
+    .entry{grid-template-columns:1fr;gap:.2rem}
+    .masthead nav a span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">AKASH VERMA</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://github.com/Akashve1995" rel="me noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <h1>Machine learning that runs on the device in your hand.</h1>
+    <p class="tagline">I build and debug on-device inference — runtimes, model conversion, and the tooling that keeps a large open-source ML ecosystem moving.</p>
+
+    <svg class="trace" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <line class="baseline" x1="0" y1="20" x2="1200" y2="20"/>
+      <line class="tick" x1="0" y1="14" x2="0" y2="26"/>
+      <line class="tick" x1="400" y1="16" x2="400" y2="24"/>
+      <line class="tick" x1="800" y1="16" x2="800" y2="24"/>
+      <line class="tick" x1="1199" y1="14" x2="1199" y2="26"/>
+      <path class="pulse" d="M0 20 H210 L232 6 L254 20 H520 L540 11 L560 20 H860 L884 4 L908 20 H1200"/>
+      <circle class="mark" cx="884" cy="4" r="3.2"/>
+    </svg>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="resume.pdf">Download resume</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>About</h2>
+      </div>
+      <p style="margin:0;max-width:68ch">
+        I'm a senior machine learning engineer based in Bengaluru, working onsite with the
+        Google AI Edge team through Tech Mahindra. Day to day I triage and fix issues across
+        MediaPipe, LiteRT, and LiteRT-LM — which means reading a lot of other people's stack
+        traces, reproducing numerical bugs across delegates and platforms, and writing the
+        automation that makes that work repeatable. Before this I spent about four years across
+        computer vision, NLP, generative AI, and LiDAR-based 3D perception.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Featured projects</h2>
+        <p class="s-note">Things I've shipped and still maintain.</p>
+      </div>
+
+      <div class="projects">
+        <article class="card">
+          <span class="kind">agent tooling</span>
+          <h3>repro-agent</h3>
+          <p>Pulls a GitHub issue, extracts a reproduction spec from the thread, runs it in CI, then attempts an agentic fix and opens a draft PR. Built for the MediaPipe and LiteRT repos.</p>
+          <div class="stack"><span>Python</span><span>GitHub API</span><span>agent loop</span><span>CI</span></div>
+          <div class="card-links"><a href="https://github.com/Akashve1995" rel="noopener">GitHub</a></div>
+        </article>
+
+        <article class="card">
+          <span class="kind">analytics</span>
+          <h3>Issues analytics dashboard</h3>
+          <p>Single-page, multi-repo view of open-source issue health: preset filters, donut breakdowns, weekly and monthly trends, PNG export. Rebuilds itself daily through GitHub Actions.</p>
+          <div class="stack"><span>JavaScript</span><span>Chart.js</span><span>Actions</span><span>Pages</span></div>
+          <div class="card-links"><a href="https://github.com/Akashve1995" rel="noopener">GitHub</a></div>
+        </article>
+
+        <article class="card">
+          <span class="kind">writing</span>
+          <h3>ml-dsa-notes</h3>
+          <p>A public knowledge base I keep for myself and anyone else who needs it — RAG internals, system and low-level design, 21 DSA patterns, MLOps, quantization, fine-tuning.</p>
+          <div class="stack"><span>MkDocs</span><span>Python</span><span>Kotlin</span></div>
+          <div class="card-links">
+            <a href="https://akashve1995.github.io/ml-dsa-notes" rel="noopener">Read it</a>
+            <a href="https://github.com/Akashve1995/ml-dsa-notes" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Technical skills</h2>
+        <p class="s-note">Grouped by where they get used, not by how confident I feel about them.</p>
+      </div>
+
+      <div class="skills">
+        <div>
+          <h3>Models &amp; methods</h3>
+          <ul>
+            <li>LLM fine-tuning (LoRA / QLoRA)</li>
+            <li>RAG and agentic RAG</li>
+            <li>Agent frameworks</li>
+            <li>Computer vision, NLP</li>
+            <li>3D perception (LiDAR)</li>
+            <li>Quantization, pruning</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Runtimes &amp; edge</h3>
+          <ul>
+            <li>LiteRT / TFLite</li>
+            <li>MediaPipe</li>
+            <li>Model conversion, delegates</li>
+            <li>Inference optimization</li>
+            <li>PyTorch, TensorFlow</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering</h3>
+          <ul>
+            <li>Python, JavaScript, Kotlin, Bash</li>
+            <li>React</li>
+            <li>Docker, GCP</li>
+            <li>GitHub Actions, CI</li>
+            <li>Android, iOS build integration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Experience</h2>
+      </div>
+
+      <div class="entries">
+        <div class="entry">
+          <span class="when">Present</span>
+          <div>
+            <h3>Senior Machine Learning Engineer <span class="org">— Tech Mahindra</span></h3>
+            <p>Onsite with the Google AI Edge team. Issue triage and fixes across MediaPipe, LiteRT, and LiteRT-LM, plus the internal tooling, automation, and analytics the team runs on.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <span class="when">Earlier</span>
+          <div>
+            <h3>Machine Learning Engineer <span class="org">— Perkant Tech</span></h3>
+            <p>Computer vision and generative AI work.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <span class="when">Earlier</span>
+          <div>
+            <h3>Machine Learning Engineer <span class="org">— TDB.AI</span></h3>
+            <p>NLP and applied ML.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <span class="when">Earlier</span>
+          <div>
+            <h3>Machine Learning Engineer <span class="org">— Data Collection Infotech</span></h3>
+            <p>LiDAR-based 3D perception and data pipelines.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Education</h3>
+      <div class="entries">
+        <div class="entry">
+          <span class="when">M.Tech</span>
+          <div>
+            <h3>Signal Processing &amp; Machine Learning <span class="org">— NIT Karnataka</span></h3>
+            <p>Peer-reviewed IEEE publication on semantic segmentation.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <span class="when">B.E.</span>
+          <div>
+            <h3>Electronics &amp; Telecommunication <span class="org">— IET, DAVV</span></h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="activity">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>GitHub activity</h2>
+        <p class="s-note">Recent public events, pulled live from the GitHub API.</p>
+      </div>
+      <ul id="feed" hidden></ul>
+      <p class="feed-state" id="feed-state">Loading recent activity…</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>Akash Verma — Bengaluru, India</span>
+  <span><a href="https://github.com/Akashve1995" rel="me noopener">github.com/Akashve1995</a></span>
+</footer>
+
+<script>
+(function () {
+  const USER = "Akashve1995";
+  const list = document.getElementById("feed");
+  const state = document.getElementById("feed-state");
+
+  const ago = (iso) => {
+    const s = Math.max(1, (Date.now() - new Date(iso)) / 1000);
+    const units = [["y", 31536000], ["mo", 2592000], ["d", 86400], ["h", 3600], ["m", 60]];
+    for (const [label, secs] of units) {
+      if (s >= secs) return Math.floor(s / secs) + label + " ago";
+    }
+    return "just now";
+  };
+
+  const describe = (e) => {
+    const p = e.payload || {};
+    switch (e.type) {
+      case "PushEvent": {
+        const n = p.size || (p.commits || []).length || 1;
+        return "Pushed " + n + (n === 1 ? " commit to" : " commits to");
+      }
+      case "PullRequestEvent":
+        return (p.action === "closed" && p.pull_request && p.pull_request.merged
+          ? "Merged a pull request in"
+          : p.action === "opened" ? "Opened a pull request in" : "Updated a pull request in");
+      case "IssuesEvent":
+        return (p.action === "closed" ? "Closed an issue in" : "Opened an issue in");
+      case "IssueCommentEvent":   return "Commented on an issue in";
+      case "PullRequestReviewEvent":
+      case "PullRequestReviewCommentEvent": return "Reviewed code in";
+      case "CreateEvent":         return "Created " + (p.ref_type || "something") + " in";
+      case "ForkEvent":           return "Forked";
+      case "WatchEvent":          return "Starred";
+      case "ReleaseEvent":        return "Published a release in";
+      case "DeleteEvent":         return "Deleted a " + (p.ref_type || "ref") + " in";
+      default:                    return "Activity in";
+    }
+  };
+
+  fetch("https://api.github.com/users/" + USER + "/events/public?per_page=30", {
+    headers: { Accept: "application/vnd.github+json" }
+  })
+    .then((r) => {
+      if (r.status === 403 || r.status === 429) throw new Error("rate-limited");
+      if (!r.ok) throw new Error("http-" + r.status);
+      return r.json();
+    })
+    .then((events) => {
+      const rows = (Array.isArray(events) ? events : []).slice(0, 8);
+      if (!rows.length) {
+        state.textContent = "No public activity in the last few days.";
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      for (const e of rows) {
+        const li = document.createElement("li");
+
+        const left = document.createElement("span");
+        const what = document.createElement("span");
+        what.className = "what";
+        what.textContent = describe(e) + " ";
+        const repo = document.createElement("a");
+        repo.className = "repo";
+        repo.href = "https://github.com/" + e.repo.name;
+        repo.rel = "noopener";
+        repo.textContent = e.repo.name;
+        left.append(what, repo);
+
+        const when = document.createElement("time");
+        when.className = "ago";
+        when.dateTime = e.created_at;
+        when.textContent = ago(e.created_at);
+
+        li.append(left, when);
+        frag.appendChild(li);
+      }
+      list.appendChild(frag);
+      list.hidden = false;
+      state.remove();
+    })
+    .catch((err) => {
+      state.innerHTML = err.message === "rate-limited"
+        ? 'GitHub is rate-limiting this page right now. Try again in an hour, or see <a href="https://github.com/' + USER + '" rel="noopener">the profile directly</a>.'
+        : 'Could not reach GitHub. See <a href="https://github.com/' + USER + '" rel="noopener">the profile directly</a>.';
+    });
+})();
+</script>
+
+</body>
+</html>
