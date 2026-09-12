@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#E9EBE6;
-    --panel:#F4F5F2;
-    --ink:#12262C;
-    --ink-soft:#4A5C61;
-    --rule:#C6CBC4;
-    --signal:#2D5BFF;
-    --amber:#E8B33A;
+    --paper:#FFFFFF;
+    --panel:#F6F6F4;
+    --ink:#0A0A0A;
+    --ink-soft:#68686E;
+    --rule:#E4E4E0;
+    --signal:#FF4620;
+    --amber:#FFC53D;
 
     --sans:"IBM Plex Sans",system-ui,sans-serif;
     --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
@@ -37,7 +37,7 @@
   }
   img{max-width:100%;display:block}
 
-  a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(45,91,255,.35)}
+  a{color:var(--signal);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--signal) 35%,transparent)}
   a:hover{border-bottom-color:var(--signal)}
   :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 
@@ -62,19 +62,28 @@
   .wordmark:hover{color:var(--signal)}
   .masthead nav{display:flex;gap:clamp(.85rem,3vw,1.75rem)}
   .masthead nav a{
-    font:500 .9375rem/1 var(--sans);
+    font:600 .8125rem/1 var(--sans);
+    text-transform:uppercase;letter-spacing:.08em;
     color:var(--ink-soft);border-bottom:0;padding-block:.35rem;
+    transition:color .15s ease;
   }
-  .masthead nav a:hover{color:var(--ink)}
+  .masthead nav a:hover{color:var(--signal)}
 
   /* ---------- hero ---------- */
   .hero{padding-block:clamp(3.5rem,11vh,7rem) clamp(2.5rem,7vh,4.5rem)}
+  .kicker{
+    margin:0 0 1rem;
+    font:600 .8125rem/1 var(--mono);
+    text-transform:uppercase;letter-spacing:.08em;
+    color:var(--signal);
+  }
   h1{
     margin:0;
-    font:600 clamp(2.75rem,8.5vw,5.25rem)/0.96 var(--cond);
-    letter-spacing:-.015em;
+    font:700 clamp(2.75rem,8.5vw,5.25rem)/0.96 var(--cond);
+    letter-spacing:-.02em;
     max-width:20ch;
   }
+  h1 .accent{color:var(--signal)}
   .tagline{
     margin:1.1rem 0 0;max-width:46ch;
     font-size:1.1875rem;color:var(--ink-soft);
@@ -101,10 +110,12 @@
   .actions{display:flex;flex-wrap:wrap;gap:.75rem}
   .btn{
     display:inline-block;border-bottom:0;
-    font:500 .9375rem/1 var(--sans);
-    padding:.8rem 1.4rem;
-    border:1px solid var(--ink);
+    font:600 .9375rem/1 var(--sans);
+    padding:.85rem 1.5rem;
+    border:2px solid var(--ink);
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease;
   }
+  .btn:hover{transform:translateY(-1px)}
   .btn-primary{background:var(--ink);color:var(--paper)}
   .btn-primary:hover{background:var(--signal);border-color:var(--signal)}
   .btn-ghost{color:var(--ink);background:transparent}
@@ -115,8 +126,8 @@
   .s-head{margin-bottom:2rem}
   h2{
     margin:0;
-    font:600 clamp(1.5rem,3.4vw,1.875rem)/1.15 var(--cond);
-    letter-spacing:-.005em;
+    font:700 clamp(1.5rem,3.4vw,1.875rem)/1.15 var(--cond);
+    letter-spacing:-.01em;
   }
   .s-note{margin:.4rem 0 0;color:var(--ink-soft);font-size:.9375rem;max-width:60ch}
 
@@ -125,17 +136,19 @@
   .card{
     background:var(--panel);
     border:1px solid var(--rule);
-    border-top:3px solid var(--signal);
+    border-top:4px solid var(--signal);
     padding:1.35rem 1.25rem 1.15rem;
     display:flex;flex-direction:column;
+    transition:transform .15s ease,border-color .15s ease;
   }
+  .card:hover{transform:translateY(-3px);border-color:var(--ink)}
   .card .kind{
     font:400 .75rem/1 var(--mono);
     color:var(--ink-soft);letter-spacing:.02em;
   }
   .card h3{
     margin:.7rem 0 .5rem;
-    font:600 1.1875rem/1.25 var(--sans);
+    font:700 1.1875rem/1.25 var(--sans);
   }
   .card p{margin:0;font-size:.9375rem;color:var(--ink-soft)}
   .stack{
@@ -226,6 +239,7 @@
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="Akash_Verma_Resume_Data_Scientist.pdf">Resume</a>
+      <a href="https://www.linkedin.com/in/akash-verma-5899a411a/" rel="me noopener">LinkedIn</a>
       <a href="https://github.com/akashverma1995" rel="me noopener">GitHub</a>
     </nav>
   </div>
@@ -234,8 +248,9 @@
 <main id="top">
 
   <div class="wrap hero">
-    <h1>Machine learning that runs on the device in your hand.</h1>
-    <p class="tagline">I build and debug on-device inference — runtimes, model conversion, and the tooling that keeps a large open-source ML ecosystem moving.</p>
+    <p class="kicker">On-device ML — GenAI — Agentic AI</p>
+    <h1>Machine learning that runs on the <span class="accent">device</span> in your hand.</h1>
+    <p class="tagline">I build and debug on-device inference — runtimes, model conversion, and the tooling that keeps a large open-source ML ecosystem moving. Increasingly that means GenAI and agentic systems: LLM-driven agents that reproduce, debug, and fix issues on their own.</p>
 
     <svg class="trace" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <line class="baseline" x1="0" y1="20" x2="1200" y2="20"/>
@@ -259,8 +274,8 @@
         <h2>About</h2>
       </div>
       <p style="margin:0;max-width:68ch">
-        I'm a senior machine learning engineer based in Bengaluru, working onsite with the
-        Google AI Edge team through Tech Mahindra. Day to day I triage and fix issues across
+        I'm a senior machine learning engineer based in Bengaluru, working onsite with
+        Google through Tech Mahindra. Day to day I triage and fix issues across
         MediaPipe, LiteRT, and LiteRT-LM — which means reading a lot of other people's stack
         traces, reproducing numerical bugs across delegates and platforms, and writing the
         automation that makes that work repeatable. Before this I spent about four years across
@@ -272,8 +287,8 @@
   <section id="projects">
     <div class="wrap">
       <div class="s-head">
-        <h2>Featured projects</h2>
-        <p class="s-note">Things I've shipped and still maintain.</p>
+        <h2>Personal projects</h2>
+        <p class="s-note">Things I build and maintain outside of work.</p>
       </div>
 
       <div class="projects">
@@ -361,7 +376,7 @@
           <span class="when">Present</span>
           <div>
             <h3>Senior Machine Learning Engineer <span class="org">— Tech Mahindra</span></h3>
-            <p>Onsite with the Google AI Edge team. Issue triage and fixes across MediaPipe, LiteRT, and LiteRT-LM, plus the internal tooling, automation, and analytics the team runs on.</p>
+            <p>Onsite with Google. Issue triage and fixes across MediaPipe, LiteRT, and LiteRT-LM, plus the internal tooling, automation, and analytics the team runs on.</p>
           </div>
         </div>
         <div class="entry">
@@ -393,13 +408,23 @@
           <span class="when">M.Tech</span>
           <div>
             <h3>Signal Processing &amp; Machine Learning <span class="org">— NIT Karnataka</span></h3>
-            <p>Peer-reviewed IEEE publication on semantic segmentation.</p>
           </div>
         </div>
         <div class="entry">
           <span class="when">B.E.</span>
           <div>
             <h3>Electronics &amp; Telecommunication <span class="org">— IET, DAVV</span></h3>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Publications</h3>
+      <div class="entries">
+        <div class="entry">
+          <span class="when">2022</span>
+          <div>
+            <h3>Semantic segmentation on low resolution cytology images of pleural and peritoneal effusion <span class="org">— NCC 2022</span></h3>
+            <p>S. Aboobacker, <strong>A. Verma</strong>, D. Vijayasenan, S. D. S., P. K. Suresh, S. Sreeram. 2022 National Conference on Communications (NCC), pp. 82–87.</p>
           </div>
         </div>
       </div>
@@ -421,7 +446,11 @@
 
 <footer class="wrap">
   <span>Akash Verma — Bengaluru, India</span>
-  <span><a href="https://github.com/akashverma1995" rel="me noopener">github.com/akashverma1995</a></span>
+  <span>
+    <a href="https://www.linkedin.com/in/akash-verma-5899a411a/" rel="me noopener">linkedin.com/in/akash-verma</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/akashverma1995" rel="me noopener">github.com/akashverma1995</a>
+  </span>
 </footer>
 
 <script>
