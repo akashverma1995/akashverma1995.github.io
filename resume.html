@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash Verma — Resume</title>
+  <style>
+    :root {
+      --navy: #0f3d6e;
+      --ink: #111827;
+      --body: #334155;
+      --muted: #64748b;
+      --rule: #cbd5e1;
+      --soft: #f8fafc;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.22in 0.34in;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 36px;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 11.4px;
+      line-height: 1.33;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Preview Bar (hidden in print/PDF) */
+    .toolbar {
+      max-width: 816px;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--body);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .toolbar-note {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .print-btn {
+      border: 0;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* 1-Page Letter Sheet */
+    .sheet {
+      max-width: 816px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 32px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Header */
+    .doc-header {
+      text-align: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.75px solid var(--navy);
+    }
+
+    .doc-header h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .doc-subtitle {
+      margin: 3px 0 5px;
+      font-size: 12.3px;
+      font-weight: 600;
+      color: var(--body);
+    }
+
+    .contact-line {
+      font-size: 11px;
+      color: var(--body);
+      line-height: 1.4;
+    }
+
+    .contact-line .sep {
+      color: #94a3b8;
+      margin: 0 5px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 6.5px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 3.5px;
+      padding-bottom: 1.5px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 10.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    p {
+      margin: 0;
+      color: var(--body);
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 5.5px;
+      break-inside: avoid;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .job-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .job-title .role {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .job-meta {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    ul.bullets {
+      margin: 2.5px 0 0;
+      padding-left: 15px;
+      color: var(--body);
+    }
+
+    ul.bullets li {
+      margin-bottom: 2px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 3px 10px;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-val {
+      color: var(--body);
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .edu-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-deg {
+      color: var(--body);
+    }
+
+    .edu-date {
+      font-size: 9.8px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div>
+      <a href="index.html" style="font-weight:600;margin-right:10px">&larr; Portfolio</a>
+      <strong>Akash Verma — 1-Page ATS Resume</strong>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="print-btn" href="Akash_Verma_Resume.pdf" download="Akash_Verma_Resume.pdf" style="text-decoration:none">Download PDF</a>
+      <button class="print-btn" type="button" onclick="window.print()" style="background:#fff;color:var(--navy);border:1px solid var(--navy)">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="doc-header">
+      <h1>Akash Verma</h1>
+      <div class="doc-subtitle">Senior Software &amp; ML Engineer · On-Device ML, Computer Vision &amp; Agentic AI</div>
+      <div class="contact-line">
+        Bengaluru, Karnataka
+        <span class="sep">|</span>
+        <a href="tel:+918109607432">+91 81096 07432</a>
+        <span class="sep">|</span>
+        <a href="mailto:akashve1996@gmail.com">akashve1996@gmail.com</a>
+      </div>
+      <div class="contact-line">
+        <a href="https://akashverma1995.github.io/" target="_blank" rel="noopener">Portfolio</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/akashverma1995" target="_blank" rel="noopener">github.com/akashverma1995</a>
+        <span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/akash-verma-5899a411a/" target="_blank" rel="noopener">linkedin.com/in/akash-verma-5899a411a</a>
+        <span class="sep">·</span>
+        <a href="https://leetcode.com/u/akashve1996/" target="_blank" rel="noopener">leetcode.com/u/akashve1996</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Senior ML &amp; Software Engineer with 5+ years of experience delivering production systems across <strong>On-Device Inference</strong> (MediaPipe, LiteRT, LiteRT-LM), <strong>Computer Vision / 3D LiDAR</strong>, and <strong>Agentic AI &amp; RAG</strong> pipelines. M.Tech in Signal Processing &amp; ML (NIT Karnataka) and published IEEE NCC researcher.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Tech Mahindra <span class="role">· Senior Software Engineer (Onsite at Google)</span></div>
+          <div class="job-meta">Sept 2025 – Present · Bengaluru</div>
+        </div>
+        <ul class="bullets">
+          <li><strong>MediaPipe &amp; LiteRT Runtime Maintenance:</strong> Contributed to MediaPipe, LiteRT, and LiteRT-LM repository maintenance, cross-platform delegate bug reproduction, feature enhancements, and runtime performance improvements.</li>
+          <li><strong>CI &amp; Triage Automation Framework:</strong> Designed automation frameworks and issue-health analytics to streamline engineering workflows and reduce manual triage overhead.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Data Collection Infotech (India) Pvt. Ltd <span class="role">· Data Scientist</span></div>
+          <div class="job-meta">Jan 2023 – Sept 2025 · Bengaluru</div>
+        </div>
+        <ul class="bullets">
+          <li><strong>LiDAR 3D Point Cloud Perception:</strong> Architected and deployed CV models for LiDAR point cloud processing, achieving <strong>95% accuracy</strong> in object detection and segmentation.</li>
+          <li><strong>Infrastructure Risk Assessment Pipeline:</strong> Automated 3D feature extraction (tree risk, powerlines, guardrails) in Python and GIS tools, cutting manual processing time by <strong>80%</strong>.</li>
+          <li><strong>Conversational PDF Q&amp;A &amp; RAG Automation:</strong> Built LLM-powered internal automation tools and a FAISS/LangChain RAG chatbot, improving workflow efficiency by <strong>60%</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">TDB.AI <span class="role">· Computer Vision Engineer</span></div>
+          <div class="job-meta">Mar 2022 – Nov 2022 · Indore</div>
+        </div>
+        <ul class="bullets">
+          <li><strong>Smart Surveillance System for Toll Plazas:</strong> Deployed real-time CV models (YOLOv5, OCR, OpenCV) for multi-object detection, tracking, and ANPR/incident detection with <strong>90% accuracy</strong>.</li>
+          <li><strong>Low-Latency Inference API:</strong> Built scalable Flask REST APIs for model serving and applied optimization techniques to reduce inference latency by <strong>50%</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Perkant Tech Pvt. Limited <span class="role">· Machine Learning Engineer</span></div>
+          <div class="job-meta">July 2021 – Feb 2022 · Indore</div>
+        </div>
+        <ul class="bullets">
+          <li><strong>Healthcare Monitoring (PPG Signals):</strong> Built ML models for blood pressure, diabetes, and fever prediction with <strong>90% accuracy</strong> using ensemble methods, MATLAB, FastAPI, and MongoDB.</li>
+          <li><strong>Production Cloud Deployment:</strong> Containerized and deployed models on AWS EC2 with Docker, achieving <strong>99.9% uptime</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Personal Projects</h2>
+      <ul class="bullets">
+        <li>
+          <strong>RAG-Based Medical Agentic Chatbot:</strong> Multimodal triage assistant (LangGraph, FastAPI, Pinecone, Tavily) with vision, Whisper/TTS voice, and SQLite memory.
+          [<a href="https://github.com/akashverma1995/RAG-Based-Medical-Agentic-Chatbot" target="_blank" rel="noopener">GitHub</a> · <a href="https://rag-based-medical-agentic-chatbot.onrender.com/" target="_blank" rel="noopener">Live Demo</a>]
+        </li>
+        <li>
+          <strong>Trip-Planner-Agent:</strong> Parallel multi-agent travel planner (LangGraph, Groq, FastAPI, PostgreSQL) with live AviationStack flights, Tavily hotels, and itemized budgets.
+          [<a href="https://github.com/akashverma1995/Trip-Planner-Agent" target="_blank" rel="noopener">GitHub</a> · <a href="https://trip-planner-agent-7pqc.onrender.com/" target="_blank" rel="noopener">Live Demo</a>]
+        </li>
+        <li>
+          <strong>Agentic Chatbot:</strong> Conversational AI assistant in Python with agentic tool-use and multi-step reasoning.
+          [<a href="https://github.com/akashverma1995/Agentic-Chatbot" target="_blank" rel="noopener">GitHub</a>]
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-val">Python, SQL, C/C++, Bash</div>
+
+        <div class="skill-cat">ML, DL &amp; GenAI</div>
+        <div class="skill-val">PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, Hugging Face, LangChain, LangGraph, Agentic / Adaptive RAG, Multi-Agent Orchestration, Tool Calling, Stateful Checkpointing, AI Guardrails, Fine-Tuning (LoRA/QLoRA), OpenAI, Groq</div>
+
+        <div class="skill-cat">On-Device &amp; Vision</div>
+        <div class="skill-val">MediaPipe, LiteRT / TFLite, LiteRT-LM, Model Quantization, Inference Optimization, OpenCV, YOLOv5, 3D LiDAR Perception</div>
+
+        <div class="skill-cat">Libraries, APIs &amp; Data</div>
+        <div class="skill-val">FastAPI, Flask, Streamlit, Pydantic (Structured Outputs), REST APIs, Vector Databases (Pinecone, FAISS), Embeddings &amp; Semantic Search, Document Chunking, PostgreSQL, MongoDB, Pandas, NumPy</div>
+
+        <div class="skill-cat">Cloud &amp; DevOps</div>
+        <div class="skill-val">AWS (EC2), GCP, Docker, Git/GitHub, GitHub Actions, CI/CD, Linux</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div><span class="edu-school">National Institute of Technology Karnataka (NITK)</span> — <span class="edu-deg">M.Tech in Signal Processing &amp; Machine Learning · Surathkal</span></div>
+        <div class="edu-date">May 2021</div>
+      </div>
+      <div class="edu-row">
+        <div><span class="edu-school">Institute of Engineering and Technology, DAVV (IET-DAVV)</span> — <span class="edu-deg">B.E. in Electronics &amp; Telecommunication · Indore</span></div>
+        <div class="edu-date">July 2018</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Publications &amp; Certifications</h2>
+      <ul class="bullets">
+        <li>
+          <strong>Publication (NCC 2022):</strong> S. Aboobacker, <strong>A. Verma</strong>, D. Vijayasenan et al., <em>"Semantic segmentation on low resolution cytology images of pleural and peritoneal effusion,"</em> pp. 82–87.
+          [<a href="https://doi.org/10.1109/ncc55593.2022.9806747" target="_blank" rel="noopener">IEEE DOI</a>]
+        </li>
+        <li>
+          <strong>Certifications:</strong> Machine Learning (Stanford University / Coursera, Andrew Ng) · Complete Generative AI Course with LangChain &amp; Hugging Face (Udemy)
+        </li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
